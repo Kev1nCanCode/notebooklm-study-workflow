@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "notebooklm-study-workflow"
+version = "0.1.0"
+description = "Local workflow for turning study PDFs into NotebookLM notebooks."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "notebooklm-py>=0.3.4",
+]
+
+[project.optional-dependencies]
+browser = [
+  "notebooklm-py[browser]>=0.3.4",
+]
+
+[project.scripts]
+study-notebooklm = "notebooklm_study_workflow.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
